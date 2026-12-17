@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unser Arbeitszimmer</title>
+
 <style>
 :root {
   --green:#244b3d;
@@ -29,7 +30,7 @@ header {
   padding:35px 20px 30px;
   text-align:center;
 }
-header .eyebrow {
+.eyebrow {
   text-transform:uppercase;
   letter-spacing:3px;
   font-size:11px;
@@ -86,7 +87,7 @@ main {
   color:white;
   border-color:var(--green);
 }
-.tab .remove-tab {
+.remove-tab {
   margin-left:9px;
   opacity:.7;
   font-size:12px;
@@ -156,7 +157,11 @@ button.primary:hover { background:var(--green2); }
   gap:15px;
 }
 .idea h3 { margin:0 0 8px; font-size:17px; }
-.idea a { color:var(--green2); word-break:break-word; font-size:13px; }
+.idea a {
+  color:var(--green2);
+  word-break:break-word;
+  font-size:13px;
+}
 .idea .comment {
   color:#647168;
   font-size:13px;
@@ -212,13 +217,15 @@ button.primary:hover { background:var(--green2); }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="eyebrow">Jennifer &amp; Garic</div>
   <h1>Unser Arbeitszimmer</h1>
   <p>Ideen sammeln. Vergleichen. Gemeinsam entscheiden.</p>
-  <div class="countdown" id="countdown">
+
+  <div class="countdown">
     <div class="timebox"><strong id="days">--</strong><span>Tage</span></div>
     <div class="timebox"><strong id="hours">--</strong><span>Stunden</span></div>
     <div class="timebox"><strong id="minutes">--</strong><span>Minuten</span></div>
@@ -231,7 +238,10 @@ button.primary:hover { background:var(--green2); }
 
   <section class="panel">
     <h2 id="categoryTitle">Schreibtisch</h2>
-    <p class="intro">Hier könnt ihr eure Ideen und Produktlinks sammeln. Jeder sieht die Einträge des anderen.</p>
+    <p class="intro">
+      Hier könnt ihr eure Ideen und Produktlinks sammeln.
+      Jeder sieht die Einträge des anderen.
+    </p>
 
     <form id="ideaForm">
       <h3>Neue Idee hinzufügen</h3>
@@ -269,12 +279,14 @@ button.primary:hover { background:var(--green2); }
 const SUPABASE_URL = "https://usvsaxcezvefpvmmrmfz.supabase.co";
 const SUPABASE_KEY = "sb_publishable_y3CIntCQ4qrPQPlmrcyiEw_T3EEcWtY";
 
+const DEFAULT_TABS = [
+  {id:"desk",name:"Schreibtisch",fixed:true},
+  {id:"monitor",name:"Monitor",fixed:true},
+  {id:"bed",name:"Gästebett",fixed:true}
+];
+
 const DEFAULT_STATE = {
-  tabs: [
-    {id:"desk",name:"Schreibtisch",fixed:true},
-    {id:"monitor",name:"Monitor",fixed:true},
-    {id:"bed",name:"Gästebett",fixed:true}
-  ],
+  tabs: DEFAULT_TABS.map(t => ({...t})),
   ideas: [],
   active: "desk"
 };
@@ -298,6 +310,30 @@ function serialize(data) {
   return JSON.stringify(data);
 }
 
+function normalizeState(remote) {
+  const customTabs = Array.isArray(remote?.tabs)
+    ? remote.tabs.filter(t =>
+        t && t.id &&
+        !DEFAULT_TABS.some(d => d.id === t.id)
+      )
+    : [];
+
+  const tabs = [
+    ...DEFAULT_TABS.map(t => ({...t})),
+    ...customTabs
+  ];
+
+  const active = tabs.some(t => t.id === remote?.active)
+    ? remote.active
+    : "desk";
+
+  return {
+    tabs,
+    ideas: Array.isArray(remote?.ideas) ? remote.ideas : [],
+    active
+  };
+}
+
 async function loadRemote() {
   const response = await fetch(
     SUPABASE_URL + "/rest/v1/arbeitszimmer?id=eq.1&select=daten",
@@ -309,7 +345,10 @@ async function loadRemote() {
   }
 
   const rows = await response.json();
-  if (!rows.length) throw new Error("Datenbankeintrag nicht gefunden.");
+
+  if (!rows.length) {
+    throw new Error("Datenbankeintrag nicht gefunden.");
+  }
 
   return rows[0].daten;
 }
@@ -318,6 +357,7 @@ async function saveRemote() {
   if (!ready) return;
 
   const snapshot = serialize(state);
+
   const response = await fetch(
     SUPABASE_URL + "/rest/v1/arbeitszimmer?id=eq.1",
     {
@@ -344,10 +384,11 @@ async function syncRemote() {
 
   try {
     const remote = await loadRemote();
-    const remoteString = serialize(remote);
+    const normalized = normalizeState(remote);
+    const remoteString = serialize(normalized);
 
     if (!ready || remoteString !== lastRemote) {
-      state = remote;
+      state = normalized;
       lastRemote = remoteString;
       render();
     }
@@ -364,6 +405,7 @@ async function syncRemote() {
 
 async function persist() {
   render();
+
   try {
     await saveRemote();
   } catch (error) {
@@ -378,7 +420,8 @@ function renderTabs() {
 
   state.tabs.forEach(tab => {
     const button = document.createElement("button");
-    button.className = "tab" + (state.active === tab.id ? " active" : "");
+    button.className =
+      "tab" + (state.active === tab.id ? " active" : "");
     button.type = "button";
     button.textContent = tab.name;
 
@@ -387,14 +430,24 @@ function renderTabs() {
       remove.className = "remove-tab";
       remove.textContent = "×";
       remove.title = "Kategorie löschen";
+
       remove.addEventListener("click", async event => {
         event.stopPropagation();
-        if (!confirm("Kategorie und alle zugehörigen Ideen löschen?")) return;
+
+        if (!confirm("Kategorie und alle zugehörigen Ideen löschen?")) {
+          return;
+        }
+
         state.tabs = state.tabs.filter(item => item.id !== tab.id);
         state.ideas = state.ideas.filter(item => item.category !== tab.id);
-        if (state.active === tab.id) state.active = state.tabs[0].id;
+
+        if (state.active === tab.id) {
+          state.active = "desk";
+        }
+
         await persist();
       });
+
       button.appendChild(remove);
     }
 
@@ -411,12 +464,15 @@ function renderIdeas() {
   const container = document.getElementById("ideas");
   container.innerHTML = "";
 
-  const ideas = state.ideas.filter(item => item.category === state.active);
+  const ideas = state.ideas.filter(
+    item => item.category === state.active
+  );
 
   if (!ideas.length) {
     const empty = document.createElement("div");
     empty.className = "empty";
-    empty.textContent = "Noch keine Ideen vorhanden. Fügt eure erste Idee hinzu!";
+    empty.textContent =
+      "Noch keine Ideen vorhanden. Fügt eure erste Idee hinzu!";
     container.appendChild(empty);
     return;
   }
@@ -455,9 +511,14 @@ function renderIdeas() {
     remove.className = "delete";
     remove.type = "button";
     remove.textContent = "Löschen";
+
     remove.addEventListener("click", async () => {
       if (!confirm("Diesen Eintrag wirklich löschen?")) return;
-      state.ideas = state.ideas.filter(idea => idea.id !== item.id);
+
+      state.ideas = state.ideas.filter(
+        idea => idea.id !== item.id
+      );
+
       await persist();
     });
 
@@ -469,7 +530,10 @@ function renderIdeas() {
 function render() {
   renderTabs();
 
-  const activeTab = state.tabs.find(tab => tab.id === state.active);
+  const activeTab = state.tabs.find(
+    tab => tab.id === state.active
+  );
+
   document.getElementById("categoryTitle").textContent =
     activeTab ? activeTab.name : "Ideen";
 
@@ -488,10 +552,12 @@ document.getElementById("ideaForm").addEventListener("submit", async event => {
 
   try {
     const parsed = new URL(url);
+
     if (!["http:","https:"].includes(parsed.protocol)) {
       alert("Bitte einen gültigen HTTP- oder HTTPS-Link eingeben.");
       return;
     }
+
     url = parsed.href;
   } catch {
     alert("Bitte einen gültigen Produktlink eingeben.");
@@ -517,21 +583,28 @@ document.getElementById("addCategory").addEventListener("click", async () => {
 
   if (!name) return;
 
-  if (state.tabs.some(tab => tab.name.toLowerCase() === name.toLowerCase())) {
+  if (state.tabs.some(
+    tab => tab.name.toLowerCase() === name.toLowerCase()
+  )) {
     alert("Diese Kategorie gibt es bereits.");
     return;
   }
 
   const id = "custom-" + crypto.randomUUID();
 
-  state.tabs.push({id,name,fixed:false});
+  state.tabs.push({
+    id,
+    name,
+    fixed:false
+  });
+
   state.active = id;
   input.value = "";
+
   await persist();
 });
 
 function updateCountdown() {
-  // Montag, 21. Dezember 2026, 08:00 Uhr (Schweizer Zeit)
   const deadline = new Date("2026-12-21T08:00:00+01:00");
   const diff = Math.max(0, deadline.getTime() - Date.now());
 
@@ -550,10 +623,15 @@ updateCountdown();
 setInterval(updateCountdown,1000);
 
 (async function start() {
+  // Erst die Standard-Reiter anzeigen, dann Supabase laden.
+  render();
+
   await syncRemote();
+
   ready = true;
   setInterval(syncRemote,4000);
 })();
 </script>
+
 </body>
 </html>
