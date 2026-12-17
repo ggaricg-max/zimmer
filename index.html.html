@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unser Arbeitszimmer – Jennifer & Garic</title>
+<style>
+:root{--ink:#24332e;--muted:#68766f;--green:#34594b;--cream:#f5f3ed;--paper:#fffefa;--line:#e5e2d9;--accent:#dce8df}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(130deg,#263d35,#426b58);color:white;padding:38px 22px 30px}.wrap{max-width:980px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d4e2d8;font-weight:700}
+h1{font:500 clamp(34px,6vw,54px)/1.06 Georgia,serif;margin:10px 0}.sub{color:#e0e9e2;margin:0;max-width:620px}
+.timer{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.timebox{background:#ffffff18;border:1px solid #ffffff30;border-radius:12px;padding:10px 14px;min-width:74px;text-align:center}.timebox strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.timebox span{font-size:10px;letter-spacing:.12em;color:#dce8df;text-transform:uppercase}
+main{padding:26px 18px 60px}.section{margin:0 0 28px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}h2{font:500 26px Georgia,serif;margin:0}.hint{font-size:13px;color:var(--muted);margin:4px 0 0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.tab{background:#f0f1eb;color:#43554b;border:1px solid transparent;padding:9px 14px;border-radius:999px;font-size:14px}.tab.active{background:var(--green);color:white}.tab.add{background:white;border:1px dashed #9aa99d;color:var(--green)}
+.tab-content{min-height:120px}
+.form-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 5px}
+input,textarea{width:100%;border:1px solid #d9d8d0;border-radius:9px;padding:11px;background:white;color:var(--ink);font:inherit}textarea{min-height:65px;resize:vertical;margin-top:10px}
+.full{grid-column:1/-1}.actions{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+button{border:0;border-radius:9px;background:var(--green);color:white;padding:11px 16px;font-weight:700;cursor:pointer}button.secondary{background:#edf1ed;color:var(--green)}button:hover{filter:brightness(.96)}
+.link-list{display:grid;gap:10px;margin-top:17px}.idea{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:8px}
+.idea h3{font-size:16px;margin:0 0 4px}.idea a{color:#35634d;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted)}.note{margin:8px 0 0;color:#46534c;font-size:14px}.delete{background:transparent;color:#8b5149;padding:6px 9px;align-self:start}
+.empty{border:1px dashed #c9c9bf;border-radius:12px;padding:22px;text-align:center;color:var(--muted);font-size:14px}
+.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.section-head{align-items:start;flex-direction:column}.idea{grid-template-columns:1fr auto}.tab{padding:8px 11px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Jennifer & Garic · gemeinsames Projekt</div><h1>Unser neues<br>Arbeitszimmer</h1>
+<p class="sub">Ideen sammeln, Möbel entdecken und gemeinsam entscheiden.</p>
+<div class="timer"><div class="timebox"><strong id="days">—</strong><span>Tage</span></div><div class="timebox"><strong id="hours">—</strong><span>Stunden</span></div><div class="timebox"><strong id="minutes">—</strong><span>Minuten</span></div><div class="timebox"><strong id="seconds">—</strong><span>Sekunden</span></div></div>
+<p style="font-size:12px;color:#dce8df;margin:10px 0 0">Deadline: Montag, 21. Dezember 2026, 08:00 Uhr</p>
+</div></header>
+<main class="wrap">
+<section class="section"><div class="section-head"><div><h2>Unsere Bereiche</h2><p class="hint">Wählt einen Reiter aus und fügt darunter passende Produktlinks ein. Weitere Reiter könnt ihr selbst erstellen.</p></div></div>
+<div class="panel">
+<nav class="tabs" id="tabs" aria-label="Möbelkategorien"></nav>
+<div class="tab-content">
+<div class="section-head"><div><h2 id="activeTitle">Schreibtisch</h2><p class="hint" id="activeHint">Ideen und Links für diesen Bereich.</p></div><button class="secondary" id="deleteTab" type="button" hidden>Reiter löschen</button></div>
+<form id="ideaForm">
+<div class="form-grid">
+<div><label for="person">Von</label><input id="person" list="people" value="Jennifer" required><datalist id="people"><option>Jennifer</option><option>Garic</option></datalist></div>
+<div><label for="name">Produkt / Idee</label><input id="name" required placeholder="z. B. Höhenverstellbarer Schreibtisch"></div>
+<div class="full"><label for="url">Link zum Produkt</label><input id="url" type="url" required placeholder="https://..."></div>
+</div>
+<label for="note" style="margin-top:10px">Kommentar (optional)</label><textarea id="note" placeholder="Was gefällt euch daran? Preis, Masse, offene Fragen ..."></textarea>
+<div class="actions"><button type="submit">＋ Link hinzufügen</button></div>
+</form>
+<div id="ideas" class="link-list"></div>
+</div></div></section>
+<section class="panel"><strong>Gemeinsame Nutzung</strong><p class="hint">Diese Version speichert die Reiter und Links lokal in diesem Browser. Für die gemeinsame Bearbeitung auf verschiedenen Geräten muss die Website noch veröffentlicht und mit einem Online-Speicher verbunden werden.</p>
+<div class="actions"><button class="secondary" id="export" type="button">Liste exportieren</button><label for="importFile" class="secondary" style="display:inline-block;padding:10px 13px;border-radius:9px;background:#edf1ed;color:#34594b;cursor:pointer">Liste importieren</label><input id="importFile" type="file" accept="application/json" hidden></div></section>
+<p class="footer">Ein gemeinsames Projekt von Jennifer & Garic</p>
+</main>
+<script>
+const KEY='arbeitszimmer-tabs-v2';
+const defaults=[{id:'desk',name:'Schreibtisch',fixed:true},{id:'monitor',name:'Monitor',fixed:true},{id:'bed',name:'Gästebett',fixed:true}];
+let state;try{state=JSON.parse(localStorage.getItem(KEY))||{tabs:defaults,ideas:[],active:'desk'}}catch{state={tabs:defaults,ideas:[],active:'desk'}}
+if(!state.tabs||!Array.isArray(state.tabs))state={tabs:defaults,ideas:[],active:'desk'};
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function activeTab(){return state.tabs.find(t=>t.id===state.active)||state.tabs[0]}
+function render(){
+ const nav=document.getElementById('tabs');nav.innerHTML='';
+ state.tabs.forEach(tab=>{const b=document.createElement('button');b.type='button';b.className='tab'+(tab.id===state.active?' active':'');b.textContent=tab.name;b.onclick=()=>{state.active=tab.id;render()};nav.append(b)});
+ const add=document.createElement('button');add.type='button';add.className='tab add';add.textContent='+ Neuer Reiter';add.onclick=addTab;nav.append(add);
+ const tab=activeTab();if(!tab)return;state.active=tab.id;
+ document.getElementById('activeTitle').textContent=tab.name;
+ document.getElementById('activeHint').textContent='Ideen und Links für '+tab.name+'.';
+ document.getElementById('deleteTab').hidden=!!tab.fixed;
+ const root=document.getElementById('ideas');root.innerHTML='';
+ const entries=state.ideas.filter(x=>x.tabId===tab.id);
+ if(!entries.length){root.innerHTML='<div class="empty">Noch keine Links in diesem Bereich. Fügt eure erste Idee hinzu.</div>';return}
+ entries.forEach(it=>{const el=document.createElement('article');el.className='idea';const content=document.createElement('div');const h=document.createElement('h3');h.textContent=it.name;const meta=document.createElement('div');meta.className='meta';meta.textContent='Von '+it.person;const a=document.createElement('a');a.href=it.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=it.url;content.append(h,meta,a);if(it.note){const p=document.createElement('p');p.className='note';p.textContent=it.note;content.append(p)}const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='Löschen';del.onclick=()=>{if(confirm('Diesen Link löschen?')){state.ideas=state.ideas.filter(x=>x.id!==it.id);persist()}};el.append(content,del);root.append(el)})
+}
+function addTab(){const name=prompt('Wie soll der neue Reiter heissen?');if(!name||!name.trim())return;const clean=name.trim();if(state.tabs.some(t=>t.name.toLowerCase()===clean.toLowerCase())){alert('Diesen Reiter gibt es bereits.');return}const id='tab-'+Date.now();state.tabs.push({id,name:clean,fixed:false});state.active=id;persist()}
+document.getElementById('deleteTab').onclick=()=>{const tab=activeTab();if(!tab||tab.fixed)return;if(confirm('Reiter und alle zugehörigen Links wirklich löschen?')){state.tabs=state.tabs.filter(t=>t.id!==tab.id);state.ideas=state.ideas.filter(x=>x.tabId!==tab.id);state.active=state.tabs[0].id;persist()}};
+document.getElementById('ideaForm').addEventListener('submit',e=>{e.preventDefault();let url=document.getElementById('url').value.trim();try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0;url=u.href}catch{alert('Bitte einen gültigen Link mit https:// oder http:// eingeben.');return}
+state.ideas.unshift({id:'idea-'+Date.now(),tabId:activeTab().id,person:document.getElementById('person').value.trim(),name:document.getElementById('name').value.trim(),url,note:document.getElementById('note').value.trim()});e.target.reset();document.getElementById('person').value='Jennifer';persist()});
+document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='arbeitszimmer-ideen.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.tabs)||!Array.isArray(data.ideas))throw 0;state=data;persist();alert('Liste importiert.')}catch{alert('Datei konnte nicht gelesen werden.')}e.target.value=''};
+const target=new Date('2026-12-21T08:00:00+01:00').getTime();function tick(){let d=Math.max(0,target-Date.now());[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60].forEach((v,i)=>document.getElementById(['days','hours','minutes','seconds'][i]).textContent=String(v).padStart(2,'0'))}tick();setInterval(tick,1000);render();
+</script></body></html>
