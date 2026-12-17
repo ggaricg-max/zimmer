@@ -1,82 +1,559 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unser Arbeitszimmer – Jennifer & Garic</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unser Arbeitszimmer</title>
 <style>
-:root{--ink:#24332e;--muted:#68766f;--green:#34594b;--cream:#f5f3ed;--paper:#fffefa;--line:#e5e2d9;--accent:#dce8df}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:linear-gradient(130deg,#263d35,#426b58);color:white;padding:38px 22px 30px}.wrap{max-width:980px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d4e2d8;font-weight:700}
-h1{font:500 clamp(34px,6vw,54px)/1.06 Georgia,serif;margin:10px 0}.sub{color:#e0e9e2;margin:0;max-width:620px}
-.timer{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.timebox{background:#ffffff18;border:1px solid #ffffff30;border-radius:12px;padding:10px 14px;min-width:74px;text-align:center}.timebox strong{display:block;font-size:25px;font-variant-numeric:tabular-nums}.timebox span{font-size:10px;letter-spacing:.12em;color:#dce8df;text-transform:uppercase}
-main{padding:26px 18px 60px}.section{margin:0 0 28px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}h2{font:500 26px Georgia,serif;margin:0}.hint{font-size:13px;color:var(--muted);margin:4px 0 0}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
-.tab{background:#f0f1eb;color:#43554b;border:1px solid transparent;padding:9px 14px;border-radius:999px;font-size:14px}.tab.active{background:var(--green);color:white}.tab.add{background:white;border:1px dashed #9aa99d;color:var(--green)}
-.tab-content{min-height:120px}
-.form-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 5px}
-input,textarea{width:100%;border:1px solid #d9d8d0;border-radius:9px;padding:11px;background:white;color:var(--ink);font:inherit}textarea{min-height:65px;resize:vertical;margin-top:10px}
-.full{grid-column:1/-1}.actions{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-button{border:0;border-radius:9px;background:var(--green);color:white;padding:11px 16px;font-weight:700;cursor:pointer}button.secondary{background:#edf1ed;color:var(--green)}button:hover{filter:brightness(.96)}
-.link-list{display:grid;gap:10px;margin-top:17px}.idea{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px;display:grid;grid-template-columns:1fr auto;gap:8px}
-.idea h3{font-size:16px;margin:0 0 4px}.idea a{color:#35634d;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted)}.note{margin:8px 0 0;color:#46534c;font-size:14px}.delete{background:transparent;color:#8b5149;padding:6px 9px;align-self:start}
-.empty{border:1px dashed #c9c9bf;border-radius:12px;padding:22px;text-align:center;color:var(--muted);font-size:14px}
-.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
-@media(max-width:600px){.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.section-head{align-items:start;flex-direction:column}.idea{grid-template-columns:1fr auto}.tab{padding:8px 11px}}
-</style></head>
-<body>
-<header><div class="wrap">
-<div class="eyebrow">Jennifer & Garic · gemeinsames Projekt</div><h1>Unser neues<br>Arbeitszimmer</h1>
-<p class="sub">Ideen sammeln, Möbel entdecken und gemeinsam entscheiden.</p>
-<div class="timer"><div class="timebox"><strong id="days">—</strong><span>Tage</span></div><div class="timebox"><strong id="hours">—</strong><span>Stunden</span></div><div class="timebox"><strong id="minutes">—</strong><span>Minuten</span></div><div class="timebox"><strong id="seconds">—</strong><span>Sekunden</span></div></div>
-<p style="font-size:12px;color:#dce8df;margin:10px 0 0">Deadline: Montag, 21. Dezember 2026, 08:00 Uhr</p>
-</div></header>
-<main class="wrap">
-<section class="section"><div class="section-head"><div><h2>Unsere Bereiche</h2><p class="hint">Wählt einen Reiter aus und fügt darunter passende Produktlinks ein. Weitere Reiter könnt ihr selbst erstellen.</p></div></div>
-<div class="panel">
-<nav class="tabs" id="tabs" aria-label="Möbelkategorien"></nav>
-<div class="tab-content">
-<div class="section-head"><div><h2 id="activeTitle">Schreibtisch</h2><p class="hint" id="activeHint">Ideen und Links für diesen Bereich.</p></div><button class="secondary" id="deleteTab" type="button" hidden>Reiter löschen</button></div>
-<form id="ideaForm">
-<div class="form-grid">
-<div><label for="person">Von</label><input id="person" list="people" value="Jennifer" required><datalist id="people"><option>Jennifer</option><option>Garic</option></datalist></div>
-<div><label for="name">Produkt / Idee</label><input id="name" required placeholder="z. B. Höhenverstellbarer Schreibtisch"></div>
-<div class="full"><label for="url">Link zum Produkt</label><input id="url" type="url" required placeholder="https://..."></div>
-</div>
-<label for="note" style="margin-top:10px">Kommentar (optional)</label><textarea id="note" placeholder="Was gefällt euch daran? Preis, Masse, offene Fragen ..."></textarea>
-<div class="actions"><button type="submit">＋ Link hinzufügen</button></div>
-</form>
-<div id="ideas" class="link-list"></div>
-</div></div></section>
-<section class="panel"><strong>Gemeinsame Nutzung</strong><p class="hint">Diese Version speichert die Reiter und Links lokal in diesem Browser. Für die gemeinsame Bearbeitung auf verschiedenen Geräten muss die Website noch veröffentlicht und mit einem Online-Speicher verbunden werden.</p>
-<div class="actions"><button class="secondary" id="export" type="button">Liste exportieren</button><label for="importFile" class="secondary" style="display:inline-block;padding:10px 13px;border-radius:9px;background:#edf1ed;color:#34594b;cursor:pointer">Liste importieren</label><input id="importFile" type="file" accept="application/json" hidden></div></section>
-<p class="footer">Ein gemeinsames Projekt von Jennifer & Garic</p>
-</main>
-<script>
-const KEY='arbeitszimmer-tabs-v2';
-const defaults=[{id:'desk',name:'Schreibtisch',fixed:true},{id:'monitor',name:'Monitor',fixed:true},{id:'bed',name:'Gästebett',fixed:true}];
-let state;try{state=JSON.parse(localStorage.getItem(KEY))||{tabs:defaults,ideas:[],active:'desk'}}catch{state={tabs:defaults,ideas:[],active:'desk'}}
-if(!state.tabs||!Array.isArray(state.tabs))state={tabs:defaults,ideas:[],active:'desk'};
-function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-function activeTab(){return state.tabs.find(t=>t.id===state.active)||state.tabs[0]}
-function render(){
- const nav=document.getElementById('tabs');nav.innerHTML='';
- state.tabs.forEach(tab=>{const b=document.createElement('button');b.type='button';b.className='tab'+(tab.id===state.active?' active':'');b.textContent=tab.name;b.onclick=()=>{state.active=tab.id;render()};nav.append(b)});
- const add=document.createElement('button');add.type='button';add.className='tab add';add.textContent='+ Neuer Reiter';add.onclick=addTab;nav.append(add);
- const tab=activeTab();if(!tab)return;state.active=tab.id;
- document.getElementById('activeTitle').textContent=tab.name;
- document.getElementById('activeHint').textContent='Ideen und Links für '+tab.name+'.';
- document.getElementById('deleteTab').hidden=!!tab.fixed;
- const root=document.getElementById('ideas');root.innerHTML='';
- const entries=state.ideas.filter(x=>x.tabId===tab.id);
- if(!entries.length){root.innerHTML='<div class="empty">Noch keine Links in diesem Bereich. Fügt eure erste Idee hinzu.</div>';return}
- entries.forEach(it=>{const el=document.createElement('article');el.className='idea';const content=document.createElement('div');const h=document.createElement('h3');h.textContent=it.name;const meta=document.createElement('div');meta.className='meta';meta.textContent='Von '+it.person;const a=document.createElement('a');a.href=it.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=it.url;content.append(h,meta,a);if(it.note){const p=document.createElement('p');p.className='note';p.textContent=it.note;content.append(p)}const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='Löschen';del.onclick=()=>{if(confirm('Diesen Link löschen?')){state.ideas=state.ideas.filter(x=>x.id!==it.id);persist()}};el.append(content,del);root.append(el)})
+:root {
+  --green:#244b3d;
+  --green2:#376653;
+  --cream:#f6f4ed;
+  --white:#fff;
+  --text:#26352e;
+  --muted:#78837b;
+  --border:#e5e7df;
+  --red:#a74747;
 }
-function addTab(){const name=prompt('Wie soll der neue Reiter heissen?');if(!name||!name.trim())return;const clean=name.trim();if(state.tabs.some(t=>t.name.toLowerCase()===clean.toLowerCase())){alert('Diesen Reiter gibt es bereits.');return}const id='tab-'+Date.now();state.tabs.push({id,name:clean,fixed:false});state.active=id;persist()}
-document.getElementById('deleteTab').onclick=()=>{const tab=activeTab();if(!tab||tab.fixed)return;if(confirm('Reiter und alle zugehörigen Links wirklich löschen?')){state.tabs=state.tabs.filter(t=>t.id!==tab.id);state.ideas=state.ideas.filter(x=>x.tabId!==tab.id);state.active=state.tabs[0].id;persist()}};
-document.getElementById('ideaForm').addEventListener('submit',e=>{e.preventDefault();let url=document.getElementById('url').value.trim();try{const u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0;url=u.href}catch{alert('Bitte einen gültigen Link mit https:// oder http:// eingeben.');return}
-state.ideas.unshift({id:'idea-'+Date.now(),tabId:activeTab().id,person:document.getElementById('person').value.trim(),name:document.getElementById('name').value.trim(),url,note:document.getElementById('note').value.trim()});e.target.reset();document.getElementById('person').value='Jennifer';persist()});
-document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='arbeitszimmer-ideen.json';a.click();URL.revokeObjectURL(a.href)};
-document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.tabs)||!Array.isArray(data.ideas))throw 0;state=data;persist();alert('Liste importiert.')}catch{alert('Datei konnte nicht gelesen werden.')}e.target.value=''};
-const target=new Date('2026-12-21T08:00:00+01:00').getTime();function tick(){let d=Math.max(0,target-Date.now());[Math.floor(d/86400000),Math.floor(d/3600000)%24,Math.floor(d/60000)%60,Math.floor(d/1000)%60].forEach((v,i)=>document.getElementById(['days','hours','minutes','seconds'][i]).textContent=String(v).padStart(2,'0'))}tick();setInterval(tick,1000);render();
-</script></body></html>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--cream);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:35px 20px 30px;
+  text-align:center;
+}
+header .eyebrow {
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  opacity:.75;
+}
+header h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(30px,5vw,46px);
+  font-weight:normal;
+  margin:12px 0 8px;
+}
+header p { margin:0; opacity:.8; font-size:14px; }
+.countdown {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:24px auto 0;
+}
+.timebox {
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:10px;
+  min-width:65px;
+  padding:10px 12px;
+}
+.timebox strong { display:block; font-size:25px; }
+.timebox span {
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  opacity:.75;
+}
+main {
+  width:min(900px,calc(100% - 32px));
+  margin:30px auto 70px;
+}
+.tabs {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:22px;
+}
+.tab {
+  border:1px solid var(--border);
+  background:white;
+  color:var(--green);
+  border-radius:8px;
+  padding:11px 17px;
+  cursor:pointer;
+  font-size:14px;
+}
+.tab.active {
+  background:var(--green);
+  color:white;
+  border-color:var(--green);
+}
+.tab .remove-tab {
+  margin-left:9px;
+  opacity:.7;
+  font-size:12px;
+}
+.panel {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:25px;
+  box-shadow:0 5px 20px rgba(30,50,35,.04);
+}
+.panel h2 {
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:27px;
+  margin:0 0 7px;
+}
+.intro {
+  color:var(--muted);
+  font-size:14px;
+  margin:0 0 23px;
+  line-height:1.5;
+}
+form {
+  background:#f8f8f4;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
+  margin-bottom:24px;
+}
+form h3 { margin:0 0 15px; font-size:16px; }
+label {
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  color:#59665e;
+  margin:12px 0 6px;
+}
+input,select,textarea {
+  width:100%;
+  border:1px solid #dfe3dc;
+  border-radius:7px;
+  padding:11px 12px;
+  background:white;
+  color:var(--text);
+  font:14px Arial,sans-serif;
+}
+textarea { min-height:70px; resize:vertical; }
+button.primary {
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:7px;
+  cursor:pointer;
+  margin-top:15px;
+  font-size:14px;
+}
+button.primary:hover { background:var(--green2); }
+.idea {
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:17px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+.idea h3 { margin:0 0 8px; font-size:17px; }
+.idea a { color:var(--green2); word-break:break-word; font-size:13px; }
+.idea .comment {
+  color:#647168;
+  font-size:13px;
+  line-height:1.5;
+  margin:9px 0 0;
+  white-space:pre-wrap;
+}
+.meta {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:10px;
+}
+.delete {
+  align-self:flex-start;
+  border:0;
+  background:transparent;
+  color:var(--red);
+  cursor:pointer;
+  font-size:12px;
+  padding:5px;
+}
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:35px 10px;
+  font-size:14px;
+}
+.add-category {
+  margin-top:15px;
+  display:flex;
+  gap:8px;
+}
+.add-category input { flex:1; }
+.add-category button {
+  border:1px solid var(--green);
+  color:var(--green);
+  background:white;
+  border-radius:7px;
+  padding:0 14px;
+  cursor:pointer;
+}
+.status {
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:18px;
+}
+@media(max-width:550px) {
+  .panel { padding:17px; }
+  .timebox { min-width:55px; padding:9px 7px; }
+  .timebox strong { font-size:21px; }
+  .idea { padding:13px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Jennifer &amp; Garic</div>
+  <h1>Unser Arbeitszimmer</h1>
+  <p>Ideen sammeln. Vergleichen. Gemeinsam entscheiden.</p>
+  <div class="countdown" id="countdown">
+    <div class="timebox"><strong id="days">--</strong><span>Tage</span></div>
+    <div class="timebox"><strong id="hours">--</strong><span>Stunden</span></div>
+    <div class="timebox"><strong id="minutes">--</strong><span>Minuten</span></div>
+    <div class="timebox"><strong id="seconds">--</strong><span>Sekunden</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" id="tabs"></div>
+
+  <section class="panel">
+    <h2 id="categoryTitle">Schreibtisch</h2>
+    <p class="intro">Hier könnt ihr eure Ideen und Produktlinks sammeln. Jeder sieht die Einträge des anderen.</p>
+
+    <form id="ideaForm">
+      <h3>Neue Idee hinzufügen</h3>
+
+      <label for="title">Titel / Produktname</label>
+      <input id="title" required placeholder="z. B. Schreibtisch aus Eiche">
+
+      <label for="url">Produktlink</label>
+      <input id="url" type="url" placeholder="https://..." required>
+
+      <label for="author">Von wem?</label>
+      <select id="author">
+        <option>Garic</option>
+        <option>Jennifer</option>
+      </select>
+
+      <label for="comment">Kommentar (optional)</label>
+      <textarea id="comment" placeholder="Was gefällt euch daran? Masse, Preis, Farbe ..."></textarea>
+
+      <button class="primary" type="submit">+ Idee hinzufügen</button>
+    </form>
+
+    <div id="ideas"></div>
+
+    <div class="add-category">
+      <input id="newCategory" placeholder="Neue Kategorie, z. B. Beleuchtung">
+      <button id="addCategory" type="button">+ Kategorie</button>
+    </div>
+
+    <div class="status" id="status">Verbindung wird hergestellt ...</div>
+  </section>
+</main>
+
+<script>
+const SUPABASE_URL = "https://usvsaxcezvefpvmmrmfz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_y3CIntCQ4qrPQPlmrcyiEw_T3EEcWtY";
+
+const DEFAULT_STATE = {
+  tabs: [
+    {id:"desk",name:"Schreibtisch",fixed:true},
+    {id:"monitor",name:"Monitor",fixed:true},
+    {id:"bed",name:"Gästebett",fixed:true}
+  ],
+  ideas: [],
+  active: "desk"
+};
+
+let state = structuredClone(DEFAULT_STATE);
+let ready = false;
+let busy = false;
+let lastRemote = "";
+
+const headers = {
+  "apikey": SUPABASE_KEY,
+  "Authorization": "Bearer " + SUPABASE_KEY,
+  "Content-Type": "application/json"
+};
+
+function setStatus(message) {
+  document.getElementById("status").textContent = message;
+}
+
+function serialize(data) {
+  return JSON.stringify(data);
+}
+
+async function loadRemote() {
+  const response = await fetch(
+    SUPABASE_URL + "/rest/v1/arbeitszimmer?id=eq.1&select=daten",
+    {headers}
+  );
+
+  if (!response.ok) {
+    throw new Error("Laden fehlgeschlagen (" + response.status + ")");
+  }
+
+  const rows = await response.json();
+  if (!rows.length) throw new Error("Datenbankeintrag nicht gefunden.");
+
+  return rows[0].daten;
+}
+
+async function saveRemote() {
+  if (!ready) return;
+
+  const snapshot = serialize(state);
+  const response = await fetch(
+    SUPABASE_URL + "/rest/v1/arbeitszimmer?id=eq.1",
+    {
+      method:"PATCH",
+      headers:{
+        ...headers,
+        "Prefer":"return=minimal"
+      },
+      body:JSON.stringify({daten:state})
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Speichern fehlgeschlagen (" + response.status + ")");
+  }
+
+  lastRemote = snapshot;
+  setStatus("Gemeinsam gespeichert ✓");
+}
+
+async function syncRemote() {
+  if (busy) return;
+  busy = true;
+
+  try {
+    const remote = await loadRemote();
+    const remoteString = serialize(remote);
+
+    if (!ready || remoteString !== lastRemote) {
+      state = remote;
+      lastRemote = remoteString;
+      render();
+    }
+
+    ready = true;
+    setStatus("Synchronisiert – Änderungen werden gemeinsam gespeichert.");
+  } catch (error) {
+    console.error(error);
+    setStatus("Verbindungsproblem: " + error.message);
+  } finally {
+    busy = false;
+  }
+}
+
+async function persist() {
+  render();
+  try {
+    await saveRemote();
+  } catch (error) {
+    console.error(error);
+    setStatus("Fehler beim Speichern: " + error.message);
+  }
+}
+
+function renderTabs() {
+  const container = document.getElementById("tabs");
+  container.innerHTML = "";
+
+  state.tabs.forEach(tab => {
+    const button = document.createElement("button");
+    button.className = "tab" + (state.active === tab.id ? " active" : "");
+    button.type = "button";
+    button.textContent = tab.name;
+
+    if (!tab.fixed) {
+      const remove = document.createElement("span");
+      remove.className = "remove-tab";
+      remove.textContent = "×";
+      remove.title = "Kategorie löschen";
+      remove.addEventListener("click", async event => {
+        event.stopPropagation();
+        if (!confirm("Kategorie und alle zugehörigen Ideen löschen?")) return;
+        state.tabs = state.tabs.filter(item => item.id !== tab.id);
+        state.ideas = state.ideas.filter(item => item.category !== tab.id);
+        if (state.active === tab.id) state.active = state.tabs[0].id;
+        await persist();
+      });
+      button.appendChild(remove);
+    }
+
+    button.addEventListener("click", () => {
+      state.active = tab.id;
+      render();
+    });
+
+    container.appendChild(button);
+  });
+}
+
+function renderIdeas() {
+  const container = document.getElementById("ideas");
+  container.innerHTML = "";
+
+  const ideas = state.ideas.filter(item => item.category === state.active);
+
+  if (!ideas.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Noch keine Ideen vorhanden. Fügt eure erste Idee hinzu!";
+    container.appendChild(empty);
+    return;
+  }
+
+  ideas.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "idea";
+
+    const content = document.createElement("div");
+    content.style.flex = "1";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+    content.appendChild(title);
+
+    const link = document.createElement("a");
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Produkt ansehen ↗";
+    content.appendChild(link);
+
+    if (item.comment) {
+      const comment = document.createElement("p");
+      comment.className = "comment";
+      comment.textContent = item.comment;
+      content.appendChild(comment);
+    }
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = "Hinzugefügt von " + item.author;
+    content.appendChild(meta);
+
+    const remove = document.createElement("button");
+    remove.className = "delete";
+    remove.type = "button";
+    remove.textContent = "Löschen";
+    remove.addEventListener("click", async () => {
+      if (!confirm("Diesen Eintrag wirklich löschen?")) return;
+      state.ideas = state.ideas.filter(idea => idea.id !== item.id);
+      await persist();
+    });
+
+    card.append(content, remove);
+    container.appendChild(card);
+  });
+}
+
+function render() {
+  renderTabs();
+
+  const activeTab = state.tabs.find(tab => tab.id === state.active);
+  document.getElementById("categoryTitle").textContent =
+    activeTab ? activeTab.name : "Ideen";
+
+  renderIdeas();
+}
+
+document.getElementById("ideaForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const title = document.getElementById("title").value.trim();
+  let url = document.getElementById("url").value.trim();
+  const author = document.getElementById("author").value;
+  const comment = document.getElementById("comment").value.trim();
+
+  if (!title || !url) return;
+
+  try {
+    const parsed = new URL(url);
+    if (!["http:","https:"].includes(parsed.protocol)) {
+      alert("Bitte einen gültigen HTTP- oder HTTPS-Link eingeben.");
+      return;
+    }
+    url = parsed.href;
+  } catch {
+    alert("Bitte einen gültigen Produktlink eingeben.");
+    return;
+  }
+
+  state.ideas.unshift({
+    id: crypto.randomUUID(),
+    category: state.active,
+    title,
+    url,
+    author,
+    comment
+  });
+
+  event.target.reset();
+  await persist();
+});
+
+document.getElementById("addCategory").addEventListener("click", async () => {
+  const input = document.getElementById("newCategory");
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  if (state.tabs.some(tab => tab.name.toLowerCase() === name.toLowerCase())) {
+    alert("Diese Kategorie gibt es bereits.");
+    return;
+  }
+
+  const id = "custom-" + crypto.randomUUID();
+
+  state.tabs.push({id,name,fixed:false});
+  state.active = id;
+  input.value = "";
+  await persist();
+});
+
+function updateCountdown() {
+  // Montag, 21. Dezember 2026, 08:00 Uhr (Schweizer Zeit)
+  const deadline = new Date("2026-12-21T08:00:00+01:00");
+  const diff = Math.max(0, deadline.getTime() - Date.now());
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const minutes = Math.floor((diff % 3600000) / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+(async function start() {
+  await syncRemote();
+  ready = true;
+  setInterval(syncRemote,4000);
+})();
+</script>
+</body>
+</html>
