@@ -5,19 +5,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Unser Arbeitszimmer</title>
-
 <style>
 :root {
   --green:#244b3d;
   --green2:#376653;
   --cream:#f6f4ed;
-  --white:#fff;
   --text:#26352e;
   --muted:#78837b;
   --border:#e5e7df;
   --red:#a74747;
 }
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 body {
   margin:0;
   background:var(--cream);
@@ -42,7 +40,7 @@ header h1 {
   font-weight:normal;
   margin:12px 0 8px;
 }
-header p { margin:0; opacity:.8; font-size:14px; }
+header p {margin:0;opacity:.8;font-size:14px}
 .countdown {
   display:flex;
   justify-content:center;
@@ -56,7 +54,7 @@ header p { margin:0; opacity:.8; font-size:14px; }
   min-width:65px;
   padding:10px 12px;
 }
-.timebox strong { display:block; font-size:25px; }
+.timebox strong {display:block;font-size:25px}
 .timebox span {
   font-size:10px;
   text-transform:uppercase;
@@ -87,11 +85,7 @@ main {
   color:white;
   border-color:var(--green);
 }
-.remove-tab {
-  margin-left:9px;
-  opacity:.7;
-  font-size:12px;
-}
+.remove-tab {margin-left:9px;opacity:.7;font-size:12px}
 .panel {
   background:white;
   border:1px solid var(--border);
@@ -118,7 +112,7 @@ form {
   padding:18px;
   margin-bottom:24px;
 }
-form h3 { margin:0 0 15px; font-size:16px; }
+form h3 {margin:0 0 15px;font-size:16px}
 label {
   display:block;
   font-size:12px;
@@ -135,7 +129,7 @@ input,select,textarea {
   color:var(--text);
   font:14px Arial,sans-serif;
 }
-textarea { min-height:70px; resize:vertical; }
+textarea {min-height:70px;resize:vertical}
 button.primary {
   background:var(--green);
   color:white;
@@ -146,7 +140,8 @@ button.primary {
   margin-top:15px;
   font-size:14px;
 }
-button.primary:hover { background:var(--green2); }
+button.primary:hover {background:var(--green2)}
+button:disabled {opacity:.5;cursor:wait}
 .idea {
   border:1px solid var(--border);
   border-radius:10px;
@@ -156,12 +151,8 @@ button.primary:hover { background:var(--green2); }
   justify-content:space-between;
   gap:15px;
 }
-.idea h3 { margin:0 0 8px; font-size:17px; }
-.idea a {
-  color:var(--green2);
-  word-break:break-word;
-  font-size:13px;
-}
+.idea h3 {margin:0 0 8px;font-size:17px}
+.idea a {color:var(--green2);word-break:break-word;font-size:13px}
 .idea .comment {
   color:#647168;
   font-size:13px;
@@ -169,11 +160,7 @@ button.primary:hover { background:var(--green2); }
   margin:9px 0 0;
   white-space:pre-wrap;
 }
-.meta {
-  font-size:11px;
-  color:var(--muted);
-  margin-top:10px;
-}
+.meta {font-size:11px;color:var(--muted);margin-top:10px}
 .delete {
   align-self:flex-start;
   border:0;
@@ -189,12 +176,8 @@ button.primary:hover { background:var(--green2); }
   padding:35px 10px;
   font-size:14px;
 }
-.add-category {
-  margin-top:15px;
-  display:flex;
-  gap:8px;
-}
-.add-category input { flex:1; }
+.add-category {margin-top:15px;display:flex;gap:8px}
+.add-category input {flex:1}
 .add-category button {
   border:1px solid var(--green);
   color:var(--green);
@@ -208,23 +191,22 @@ button.primary:hover { background:var(--green2); }
   font-size:11px;
   color:var(--muted);
   margin-top:18px;
+  line-height:1.5;
 }
 @media(max-width:550px) {
-  .panel { padding:17px; }
-  .timebox { min-width:55px; padding:9px 7px; }
-  .timebox strong { font-size:21px; }
-  .idea { padding:13px; }
+  .panel {padding:17px}
+  .timebox {min-width:55px;padding:9px 7px}
+  .timebox strong {font-size:21px}
+  .idea {padding:13px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="eyebrow">Jennifer &amp; Garic</div>
   <h1>Unser Arbeitszimmer</h1>
   <p>Ideen sammeln. Vergleichen. Gemeinsam entscheiden.</p>
-
   <div class="countdown">
     <div class="timebox"><strong id="days">--</strong><span>Tage</span></div>
     <div class="timebox"><strong id="hours">--</strong><span>Stunden</span></div>
@@ -235,17 +217,12 @@ button.primary:hover { background:var(--green2); }
 
 <main>
   <div class="tabs" id="tabs"></div>
-
   <section class="panel">
     <h2 id="categoryTitle">Schreibtisch</h2>
-    <p class="intro">
-      Hier könnt ihr eure Ideen und Produktlinks sammeln.
-      Jeder sieht die Einträge des anderen.
-    </p>
+    <p class="intro">Hier könnt ihr eure Ideen und Produktlinks sammeln. Jeder sieht die Einträge des anderen.</p>
 
     <form id="ideaForm">
       <h3>Neue Idee hinzufügen</h3>
-
       <label for="title">Titel / Produktname</label>
       <input id="title" required placeholder="z. B. Schreibtisch aus Eiche">
 
@@ -261,7 +238,7 @@ button.primary:hover { background:var(--green2); }
       <label for="comment">Kommentar (optional)</label>
       <textarea id="comment" placeholder="Was gefällt euch daran? Masse, Preis, Farbe ..."></textarea>
 
-      <button class="primary" type="submit">+ Idee hinzufügen</button>
+      <button class="primary" id="submitIdea" type="submit">+ Idee hinzufügen</button>
     </form>
 
     <div id="ideas"></div>
@@ -285,25 +262,26 @@ const DEFAULT_TABS = [
   {id:"bed",name:"Gästebett",fixed:true}
 ];
 
-const DEFAULT_STATE = {
-  tabs: DEFAULT_TABS.map(t => ({...t})),
-  ideas: [],
-  active: "desk"
+let state = {
+  tabs:DEFAULT_TABS.map(t=>({...t})),
+  ideas:[],
+  active:"desk"
 };
 
-let state = structuredClone(DEFAULT_STATE);
 let ready = false;
 let busy = false;
+let saving = false;
 let lastRemote = "";
 
-const headers = {
-  "apikey": SUPABASE_KEY,
-  "Authorization": "Bearer " + SUPABASE_KEY,
-  "Content-Type": "application/json"
-};
+function headers() {
+  return {
+    "apikey":SUPABASE_KEY,
+    "Content-Type":"application/json"
+  };
+}
 
 function setStatus(message) {
-  document.getElementById("status").textContent = message;
+  document.getElementById("status").textContent=message;
 }
 
 function serialize(data) {
@@ -314,92 +292,102 @@ function normalizeState(remote) {
   const customTabs = Array.isArray(remote?.tabs)
     ? remote.tabs.filter(t =>
         t && t.id &&
-        !DEFAULT_TABS.some(d => d.id === t.id)
+        !DEFAULT_TABS.some(d=>d.id===t.id)
       )
     : [];
 
-  const tabs = [
-    ...DEFAULT_TABS.map(t => ({...t})),
+  const tabs=[
+    ...DEFAULT_TABS.map(t=>({...t})),
     ...customTabs
   ];
 
-  const active = tabs.some(t => t.id === remote?.active)
-    ? remote.active
-    : "desk";
-
   return {
     tabs,
-    ideas: Array.isArray(remote?.ideas) ? remote.ideas : [],
-    active
+    ideas:Array.isArray(remote?.ideas)?remote.ideas:[],
+    active:tabs.some(t=>t.id===remote?.active)
+      ?remote.active:"desk"
   };
 }
 
 async function loadRemote() {
-  const response = await fetch(
-    SUPABASE_URL + "/rest/v1/arbeitszimmer?id=eq.1&select=daten",
-    {headers}
+  const response=await fetch(
+    SUPABASE_URL+"/rest/v1/arbeitszimmer?id=eq.1&select=daten",
+    {headers:headers()}
   );
 
-  if (!response.ok) {
-    throw new Error("Laden fehlgeschlagen (" + response.status + ")");
+  if(!response.ok) {
+    const detail=await response.text();
+    throw new Error(
+      "Laden fehlgeschlagen ("+response.status+"): "+detail
+    );
   }
 
-  const rows = await response.json();
+  const rows=await response.json();
 
-  if (!rows.length) {
-    throw new Error("Datenbankeintrag nicht gefunden.");
+  if(!rows.length) {
+    throw new Error("Kein Datenbankeintrag mit ID 1 gefunden.");
   }
 
   return rows[0].daten;
 }
 
 async function saveRemote() {
-  if (!ready) return;
-
-  const snapshot = serialize(state);
-
-  const response = await fetch(
-    SUPABASE_URL + "/rest/v1/arbeitszimmer?id=eq.1",
-    {
-      method:"PATCH",
-      headers:{
-        ...headers,
-        "Prefer":"return=minimal"
-      },
-      body:JSON.stringify({daten:state})
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error("Speichern fehlgeschlagen (" + response.status + ")");
+  if(!ready) {
+    throw new Error("Datenbank ist noch nicht geladen.");
   }
 
-  lastRemote = snapshot;
-  setStatus("Gemeinsam gespeichert ✓");
+  const snapshot=serialize(state);
+  saving=true;
+
+  try {
+    const response=await fetch(
+      SUPABASE_URL+"/rest/v1/arbeitszimmer?id=eq.1",
+      {
+        method:"PATCH",
+        headers:{
+          ...headers(),
+          "Prefer":"return=minimal"
+        },
+        body:JSON.stringify({daten:state})
+      }
+    );
+
+    if(!response.ok) {
+      const detail=await response.text();
+      throw new Error(
+        "Speichern fehlgeschlagen ("+response.status+"): "+detail
+      );
+    }
+
+    lastRemote=snapshot;
+    setStatus("Gemeinsam gespeichert ✓");
+  } finally {
+    saving=false;
+  }
 }
 
 async function syncRemote() {
-  if (busy) return;
-  busy = true;
+  if(busy || saving) return;
+  busy=true;
 
   try {
-    const remote = await loadRemote();
-    const normalized = normalizeState(remote);
-    const remoteString = serialize(normalized);
+    const remote=await loadRemote();
+    const normalized=normalizeState(remote);
+    const remoteString=serialize(normalized);
 
-    if (!ready || remoteString !== lastRemote) {
-      state = normalized;
-      lastRemote = remoteString;
+    if(!ready || remoteString!==lastRemote) {
+      state=normalized;
+      lastRemote=remoteString;
       render();
     }
 
-    ready = true;
+    ready=true;
     setStatus("Synchronisiert – Änderungen werden gemeinsam gespeichert.");
-  } catch (error) {
+  } catch(error) {
     console.error(error);
-    setStatus("Verbindungsproblem: " + error.message);
+    setStatus("Verbindungsproblem: "+error.message);
   } finally {
-    busy = false;
+    busy=false;
   }
 }
 
@@ -408,42 +396,37 @@ async function persist() {
 
   try {
     await saveRemote();
-  } catch (error) {
+  } catch(error) {
     console.error(error);
-    setStatus("Fehler beim Speichern: " + error.message);
+    setStatus(error.message);
   }
 }
 
 function renderTabs() {
-  const container = document.getElementById("tabs");
-  container.innerHTML = "";
+  const container=document.getElementById("tabs");
+  container.innerHTML="";
 
-  state.tabs.forEach(tab => {
-    const button = document.createElement("button");
-    button.className =
-      "tab" + (state.active === tab.id ? " active" : "");
-    button.type = "button";
-    button.textContent = tab.name;
+  state.tabs.forEach(tab=>{
+    const button=document.createElement("button");
+    button.className="tab"+(state.active===tab.id?" active":"");
+    button.type="button";
+    button.textContent=tab.name;
 
-    if (!tab.fixed) {
-      const remove = document.createElement("span");
-      remove.className = "remove-tab";
-      remove.textContent = "×";
-      remove.title = "Kategorie löschen";
+    if(!tab.fixed) {
+      const remove=document.createElement("span");
+      remove.className="remove-tab";
+      remove.textContent="×";
+      remove.title="Kategorie löschen";
 
-      remove.addEventListener("click", async event => {
+      remove.addEventListener("click",async event=>{
         event.stopPropagation();
 
-        if (!confirm("Kategorie und alle zugehörigen Ideen löschen?")) {
-          return;
-        }
+        if(!confirm("Kategorie und alle zugehörigen Ideen löschen?")) return;
 
-        state.tabs = state.tabs.filter(item => item.id !== tab.id);
-        state.ideas = state.ideas.filter(item => item.category !== tab.id);
+        state.tabs=state.tabs.filter(item=>item.id!==tab.id);
+        state.ideas=state.ideas.filter(item=>item.category!==tab.id);
 
-        if (state.active === tab.id) {
-          state.active = "desk";
-        }
+        if(state.active===tab.id) state.active="desk";
 
         await persist();
       });
@@ -451,8 +434,8 @@ function renderTabs() {
       button.appendChild(remove);
     }
 
-    button.addEventListener("click", () => {
-      state.active = tab.id;
+    button.addEventListener("click",()=>{
+      state.active=tab.id;
       render();
     });
 
@@ -461,68 +444,61 @@ function renderTabs() {
 }
 
 function renderIdeas() {
-  const container = document.getElementById("ideas");
-  container.innerHTML = "";
+  const container=document.getElementById("ideas");
+  container.innerHTML="";
 
-  const ideas = state.ideas.filter(
-    item => item.category === state.active
-  );
+  const ideas=state.ideas.filter(item=>item.category===state.active);
 
-  if (!ideas.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent =
-      "Noch keine Ideen vorhanden. Fügt eure erste Idee hinzu!";
+  if(!ideas.length) {
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="Noch keine Ideen vorhanden. Fügt eure erste Idee hinzu!";
     container.appendChild(empty);
     return;
   }
 
-  ideas.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "idea";
+  ideas.forEach(item=>{
+    const card=document.createElement("article");
+    card.className="idea";
 
-    const content = document.createElement("div");
-    content.style.flex = "1";
+    const content=document.createElement("div");
+    content.style.flex="1";
 
-    const title = document.createElement("h3");
-    title.textContent = item.title;
+    const title=document.createElement("h3");
+    title.textContent=item.title;
     content.appendChild(title);
 
-    const link = document.createElement("a");
-    link.href = item.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Produkt ansehen ↗";
+    const link=document.createElement("a");
+    link.href=item.url;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.textContent="Produkt ansehen ↗";
     content.appendChild(link);
 
-    if (item.comment) {
-      const comment = document.createElement("p");
-      comment.className = "comment";
-      comment.textContent = item.comment;
+    if(item.comment) {
+      const comment=document.createElement("p");
+      comment.className="comment";
+      comment.textContent=item.comment;
       content.appendChild(comment);
     }
 
-    const meta = document.createElement("div");
-    meta.className = "meta";
-    meta.textContent = "Hinzugefügt von " + item.author;
+    const meta=document.createElement("div");
+    meta.className="meta";
+    meta.textContent="Hinzugefügt von "+item.author;
     content.appendChild(meta);
 
-    const remove = document.createElement("button");
-    remove.className = "delete";
-    remove.type = "button";
-    remove.textContent = "Löschen";
+    const remove=document.createElement("button");
+    remove.className="delete";
+    remove.type="button";
+    remove.textContent="Löschen";
 
-    remove.addEventListener("click", async () => {
-      if (!confirm("Diesen Eintrag wirklich löschen?")) return;
-
-      state.ideas = state.ideas.filter(
-        idea => idea.id !== item.id
-      );
-
+    remove.addEventListener("click",async()=>{
+      if(!confirm("Diesen Eintrag wirklich löschen?")) return;
+      state.ideas=state.ideas.filter(idea=>idea.id!==item.id);
       await persist();
     });
 
-    card.append(content, remove);
+    card.append(content,remove);
     container.appendChild(card);
   });
 }
@@ -530,108 +506,112 @@ function renderIdeas() {
 function render() {
   renderTabs();
 
-  const activeTab = state.tabs.find(
-    tab => tab.id === state.active
-  );
-
-  document.getElementById("categoryTitle").textContent =
-    activeTab ? activeTab.name : "Ideen";
+  const activeTab=state.tabs.find(tab=>tab.id===state.active);
+  document.getElementById("categoryTitle").textContent=
+    activeTab?activeTab.name:"Ideen";
 
   renderIdeas();
 }
 
-document.getElementById("ideaForm").addEventListener("submit", async event => {
+document.getElementById("ideaForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  const title = document.getElementById("title").value.trim();
-  let url = document.getElementById("url").value.trim();
-  const author = document.getElementById("author").value;
-  const comment = document.getElementById("comment").value.trim();
+  if(!ready) {
+    alert("Die Datenbankverbindung ist noch nicht bereit. Bitte kurz warten.");
+    return;
+  }
 
-  if (!title || !url) return;
+  const button=document.getElementById("submitIdea");
+  button.disabled=true;
+
+  const title=document.getElementById("title").value.trim();
+  let url=document.getElementById("url").value.trim();
+  const author=document.getElementById("author").value;
+  const comment=document.getElementById("comment").value.trim();
 
   try {
-    const parsed = new URL(url);
+    const parsed=new URL(url);
 
-    if (!["http:","https:"].includes(parsed.protocol)) {
+    if(!["http:","https:"].includes(parsed.protocol)) {
       alert("Bitte einen gültigen HTTP- oder HTTPS-Link eingeben.");
       return;
     }
 
-    url = parsed.href;
+    url=parsed.href;
   } catch {
     alert("Bitte einen gültigen Produktlink eingeben.");
     return;
   }
 
-  state.ideas.unshift({
-    id: crypto.randomUUID(),
-    category: state.active,
+  const newIdea={
+    id:crypto.randomUUID(),
+    category:state.active,
     title,
     url,
     author,
     comment
-  });
+  };
 
-  event.target.reset();
-  await persist();
+  state.ideas.unshift(newIdea);
+  render();
+
+  try {
+    await saveRemote();
+    event.target.reset();
+  } catch(error) {
+    state.ideas=state.ideas.filter(i=>i.id!==newIdea.id);
+    render();
+    setStatus(error.message);
+    alert("Die Idee konnte nicht gespeichert werden:\n"+error.message);
+  } finally {
+    button.disabled=false;
+  }
 });
 
-document.getElementById("addCategory").addEventListener("click", async () => {
-  const input = document.getElementById("newCategory");
-  const name = input.value.trim();
+document.getElementById("addCategory").addEventListener("click",async()=>{
+  if(!ready) {
+    alert("Die Datenbankverbindung ist noch nicht bereit.");
+    return;
+  }
 
-  if (!name) return;
+  const input=document.getElementById("newCategory");
+  const name=input.value.trim();
 
-  if (state.tabs.some(
-    tab => tab.name.toLowerCase() === name.toLowerCase()
-  )) {
+  if(!name) return;
+
+  if(state.tabs.some(t=>t.name.toLowerCase()===name.toLowerCase())) {
     alert("Diese Kategorie gibt es bereits.");
     return;
   }
 
-  const id = "custom-" + crypto.randomUUID();
+  const id="custom-"+crypto.randomUUID();
 
-  state.tabs.push({
-    id,
-    name,
-    fixed:false
-  });
-
-  state.active = id;
-  input.value = "";
+  state.tabs.push({id,name,fixed:false});
+  state.active=id;
+  input.value="";
 
   await persist();
 });
 
 function updateCountdown() {
-  const deadline = new Date("2026-12-21T08:00:00+01:00");
-  const diff = Math.max(0, deadline.getTime() - Date.now());
+  const deadline=new Date("2026-12-21T08:00:00+01:00");
+  const diff=Math.max(0,deadline.getTime()-Date.now());
 
-  const days = Math.floor(diff / 86400000);
-  const hours = Math.floor((diff % 86400000) / 3600000);
-  const minutes = Math.floor((diff % 3600000) / 60000);
-  const seconds = Math.floor((diff % 60000) / 1000);
-
-  document.getElementById("days").textContent = days;
-  document.getElementById("hours").textContent = hours;
-  document.getElementById("minutes").textContent = minutes;
-  document.getElementById("seconds").textContent = seconds;
+  document.getElementById("days").textContent=Math.floor(diff/86400000);
+  document.getElementById("hours").textContent=Math.floor(diff%86400000/3600000);
+  document.getElementById("minutes").textContent=Math.floor(diff%3600000/60000);
+  document.getElementById("seconds").textContent=Math.floor(diff%60000/1000);
 }
 
 updateCountdown();
 setInterval(updateCountdown,1000);
 
 (async function start() {
-  // Erst die Standard-Reiter anzeigen, dann Supabase laden.
   render();
-
   await syncRemote();
-
-  ready = true;
+  ready=true;
   setInterval(syncRemote,4000);
 })();
 </script>
-
 </body>
 </html>
